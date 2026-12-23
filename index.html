@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>آزمون شخصیت پنج‌عاملی نئو (NEO)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+    body { margin: 0; background: #f3f5f9; color: #1f2937; padding: 14px; }
+    .container { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    h1 { font-size: 1.25rem; color: #1e3a8a; margin-top: 0; text-align: center; }
+    .subtitle { font-size: 0.9rem; color: #4b5563; text-align: center; margin-bottom: 20px; line-height: 1.7; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    input, select { width: 100%; padding: 11px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 0.95rem; background: #fff; }
+    input:focus, select:focus { outline: none; border-color: #2563eb; }
+    .restore-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; margin-bottom: 14px; text-align: center; }
+    .progress-wrap { position: sticky; top: 0; background: #fff; padding: 10px 0 12px; z-index: 10; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px; }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.82rem; color: #4b5563; margin-bottom: 6px; }
+    .progress-bar { width: 100%; height: 8px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #2563eb; width: 0%; transition: width 0.25s ease; }
+    .q-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin-bottom: 14px; background: #fafafa; }
+    .q-card.unanswered { border-color: #ef4444; background: #fef2f2; }
+    .q-text { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; line-height: 1.7; }
+    .options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    @media (max-width: 520px) { .options { grid-template-columns: 1fr; } }
+    .opt-btn { border: 1.5px solid #d1d5db; background: #fff; border-radius: 8px; padding: 10px 6px; text-align: center; font-size: 0.85rem; cursor: pointer; transition: all 0.15s; user-select: none; }
+    .opt-btn.selected { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; }
+    .nav-btns { display: flex; gap: 10px; margin-top: 18px; }
+    .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: #374151; }
+    .btn-warning { background: #d97706; color: #fff; margin-top: 8px; width: 100%; }
+    .btn-outline { background: #fff; color: #1e3a8a; border: 1.5px solid #2563eb; margin-top: 8px; width: 100%; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hidden { display: none; }
+    .error-msg { color: #dc2626; font-size: 0.85rem; margin-top: 10px; text-align: center; line-height: 1.6; }
+    .backup-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 14px; margin-top: 16px; text-align: center; }
+    .backup-box p { font-size: 0.85rem; color: #92400e; margin: 0 0 10px; line-height: 1.7; }
+    .thank-you { text-align: center; padding: 30px 10px; }
+    .thank-you h2 { color: #059669; margin-bottom: 12px; }
+    .tracking-box { background: #ecfdf5; border: 1.5px dashed #10b981; border-radius: 12px; padding: 14px; margin: 18px auto; max-width: 340px; }
+    .tracking-label { font-size: 0.85rem; color: #065f46; margin-bottom: 6px; }
+    .tracking-code { font-size: 1.35rem; font-weight: 700; color: #047857; letter-spacing: 1px; direction: ltr; }
+    .small-link { display: inline-block; margin-top: 18px; font-size: 0.8rem; color: #6b7280; cursor: pointer; text-decoration: underline; background: none; border: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- صفحه اطلاعات اولیه -->
+    <div id="introScreen">
+      <h1>آزمون شخصیت پنج‌عاملی نئو (NEO)</h1>
+      <p class="subtitle">لطفاً اطلاعات زیر را تکمیل کرده و به سوالات با دقت و صداقت پاسخ دهید. پاسخ‌های شما به‌صورت خودکار در حافظه گوشی ذخیره می‌شود.</p>
+      <div class="form-group">
+        <label>نام و نام خانوادگی *</label>
+        <input type="text" id="fullName" placeholder="مثلاً: علی محمدی" oninput="saveState()">
+      </div>
+      <div class="form-group">
+        <label>تحصیلات *</label>
+        <select id="education" onchange="saveState()">
+          <option value="">انتخاب کنید...</option>
+          <option value="دیپلم و زیر دیپلم">دیپلم و زیر دیپلم</option>
+          <option value="کاردانی">کاردانی</option>
+          <option value="کارشناسی">کارشناسی</option>
+          <option value="کارشناسی ارشد">کارشناسی ارشد</option>
+          <option value="دکتری">دکتری</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>سن *</label>
+        <input type="number" id="age" min="15" max="90" placeholder="مثلاً: 32" oninput="saveState()">
+      </div>
+      <div id="introError" class="error-msg hidden">لطفاً تمام فیلدهای ستاره‌دار را تکمیل کنید.</div>
+      <div class="nav-btns">
+        <button class="btn btn-primary" onclick="startQuiz()">شروع آزمون</button>
+      </div>
+    </div>
+
+    <!-- صفحه سوالات -->
+    <div id="quizScreen" class="hidden">
+      <div id="restoreBanner" class="restore-banner hidden">پاسخ‌های قبلی شما به‌صورت خودکار بازیابی شد. می‌توانید ادامه دهید.</div>
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="pageLabel">صفحه ۱</span>
+          <span id="progressLabel">۰ از 243 سوال</span>
+        </div>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+      <div id="questionsContainer"></div>
+      <div id="pageError" class="error-msg hidden">لطفاً به تمام سوالات این صفحه پاسخ دهید.</div>
+      <div id="submitStatus" class="error-msg hidden" style="color:#1e40af;"></div>
+
+      <!-- بخش پشتیبان اضطراری (فقط در صورت قطعی کامل اینترنت نمایش داده می‌شود) -->
+      <div id="backupBox" class="backup-box hidden">
+        <p><strong>اختلال در اتصال به سرور!</strong> نگران نباشید؛ تمام پاسخ‌های شما محفوظ است. ابتدا روی «تلاش مجدد» بزنید؛ اگر اینترنت قطع بود، فایل پشتیبان را دانلود کرده یا کد را کپی کنید و به مجری آزمون تحویل دهید.</p>
+        <button class="btn btn-primary" style="width:100%;" onclick="submitAll()">تلاش مجدد برای ثبت نهایی</button>
+        <button class="btn btn-warning" onclick="downloadBackup()">دانلود فایل پشتیبان پاسخ‌ها (.txt)</button>
+        <button class="btn btn-outline" onclick="copyBackup()">کپی کد پشتیبان</button>
+      </div>
+
+      <div class="nav-btns" id="navBtns">
+        <button id="prevBtn" class="btn btn-secondary" onclick="prevPage()">صفحه قبل</button>
+        <button id="nextBtn" class="btn btn-primary" onclick="nextPage()">صفحه بعد</button>
+      </div>
+    </div>
+
+    <!-- صفحه تشکر -->
+    <div id="thankYouScreen" class="hidden thank-you">
+      <h2>سپاسگزاریم!</h2>
+      <p>پاسخ‌های شما با موفقیت در سرور ثبت شد. از وقت و همکاری ارزشمند شما صمیمانه سپاسگزاریم.</p>
+      <div class="tracking-box">
+        <div class="tracking-label">کد پیگیری ثبت نهایی (جهت ارائه به مجری):</div>
+        <div id="trackingCodeDisplay" class="tracking-code">---</div>
+      </div>
+      <button class="small-link" onclick="resetForNewUser()">شروع آزمون جدید (برای فرد دیگر)</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-CHpIECLl4MRRLy7ZCZ6Fk8cjOYuJKzOmDVG36ljyEef1Z2_Pg5braZEIw0f8O13JrQ/exec";
+    const STORAGE_KEY = "neo_243_autosave_v2";
+    const QUESTIONS = ["1. من آدم نگرانی نیستم.", "2. من بیشتر افرادی را که می شناسم واقعا دوست دارم.", "3. من قدرت تخیل و تصور خیلی زنده و فعالی دارم.", "4. من معمولا در مورد قصدو نیت دیگران بدبین و بدگمان هستم.", "5. من به محتاط بودن و داشتن عقل سلیم مشهورم.", "6. من اغلب از نحوه برخورد دیگران با خودم عصبانی می شوم.", "7. من معمولا از جمعیت های بزرگ و شلوغ دوری و پرهیزمی کنم.", "8. مسایل و مطالب مربوط به هنر و زیبایی شناسی برای من چندان اهمیت ندارند.", "9. من آدم حیله گر و مکاری نیستم.", "10. من ترجیح می دهم که با ذهن باز به استقبال اتفاقات آینده بروم تا این که برای هر کاری طرح و نقشه قبلی داشته باشم.", "11. من به ندرت احساس تنهایی و غمگینی می کنم.", "12. من آدم مسلط، قوی و قاطعی هستم.", "13. بدون هیجانات قوی، زندگی برای من چیز جالبی نخواهد بود.", "14. بعضی از مردم مرا آدمی خودخواه و خود محور می دانند.", "15. من سعی می کنم تا وظایف محوله به خود را با صداقت و درستی انجام دهم.", "16. من در معامله با مردم همیشه از این می ترسم که نکند مرتکب اشتباه بزرگی شوم.", "17. من در موقع کار یا تفریح،عجله و شتاب به خرج نمی دهم.", "18. من در کارهای خود از روش نسبتا ثابت و جا افتاده ای پیروی می کنم.", "19. من ترجیح می دهم با دیگران همکاری کنم تا با آنها به رقابت بپردازم.", "20. من آدم راحت طلب و تنبلی هستم.", "21. من به ندرت در کار زیاده روی می کنم.", "22. من اغلب تشنه هیجان و تحریک هستم.", "23. من اغلب از بازی کردن با نظریه ها و افکار انتزاعی لذت می برم.", "24. من از لاف زدن درباره استعدادها و موفقیت های خود، بدم نمی آید.", "25. من به خوبی می توانم وقت و فعالیت خود را طوری تنظیم کنم که کارهای محوله به موقع تمام شود.", "26. من اغلب احساس درماندگی و ناتوانی می کنم و میل دارم شخص دیگری مسایلم را حل کند.", "27. من هرگز آنقدر احساس خوشحالی نکرده ام که به اصطلاح از خوشی به هوا بپرم.", "28. من معتقدم اگر به دانشجویان اجازه داده شود تا به سخنرانی بحث انگیز و متناقض گوش دهند، فقط باعث سردرگمی و انحراف بیشتر آنها خواهد شد.", "29. رهبران سیاسی باید درباره جنبه های انسانی برنامه های خود، آگاهی بیشتری داشته باشند.", "30. در طی سال ها، من بعضی کارهای کاملا بی ربط انجام داده ام.", "31. من به آسانی دچار ترس می شوم.", "32. من از صحبت کردن با دیگران چندان لذت نمی برم.", "33. من سعی می کنم همه افکارم را در راستای واقعیت ها هدایت کرده و از پناه بردن به عالم رؤیا و تخیل،خودداری نمایم.", "34. من معتقدم که اکثر مردم اساسا دارای قصد و نیت خوب و دوستانه ای هستند.", "35. من مسئولیت های اجتماعی از قبیل حفظ محیط زیست را خیلی جدی نمی گیرم.", "36. خلق و روحیه من بیشتر وقت ها ثابت بوده و زیاد بالا و پایین نمی رود.", "37. من دوست دارم همیشه افراد زیادی دور و برم باشد.", "38. من بعضی مواقع کاملا در موسیقی که گوش می دهم، غرق می شوم.", "39. اگر نیاز باشد، من حاضرم از افراد دیگر برای رسیدن به مقاصد خود سوء استفاده کنم.", "40. من اشیاء متعلق به خود را تمیز و پاکیزه نگه می دارم.", "41. من بعضی وقت ها کاملا احساس بی ارزشی می کنم.", "42. من گاهی نمی توانم آن طور که باید از خود قاطعیت نشان دهم.", "43. من به ندرت دچار احساسات و عواطف قوی می گردم.", "44. من سعی می کنم با همه افرادی که ملاقات می کنم، رفتار مؤدب و با نزاکت داشته باشم.", "45. گاه گاهی من آن طورکه باید صادق و قابل اعتماد نیستم.", "46. من وقتی با افراد دیگر هستم به ندرت احساس خجالت می کنم.", "47. من وقتی کاری را انجام می دهم آنرا با تمام علاقه و سرعت انجام می دهم.", "48. من فکر می کنم یاد گرفتن و تمرین سرگرمی ها و کارهای ذوقی جدید جالب است..", "49. در مواردی که لازم باشد، من می توانم از دیگران ایراد گرفته و به آنها کنایه بزنم.", "50. من دارای اهداف روشن مشخصی هستم و برای دستیابی به آنها طبق برنامه منظمی عمل می کنم.", "51. مقاومت در برابر خواسته ها و هوس های آنی برای من آسان نیست.", "52. من از گذراندن تعطیلات خود در جاهای شلوغ و پر هیجان لذت نمی برم.", "53. من بحث و استدلال درباره مطالب فلسفی را کاری بی فایده و کسل کننده می دانم.", "54. من ترجیح می دهم که در مورد خودم و موفقیت هایم حرفی نزنم.", "55. من قبل از شروع به هر کاری مقدار زیادی وقت تلف می کنم.", "56. احساس می کنم قادر هستم با بسیاری از مشکلات خود کنار بیایم.", "57. من بعضی وقت ها حالات شادی یا نشاط بسیار شدیدی را تجربه (احساس) کرده ام.", "58. من معتقدم که قوانین و سیاست های اجتماعی باید تغییر کند تا نیازهای یک دنیای در حال تغییر و تحول را به خوبی منعکس سازد.", "59. من از لحاظ نگرش های اجتماعی ، آدمی سخت گیر و بی گذشت هستم.", "60. من قبل از این که تصمیمی بگیرم در مورد جوانب مختلف مسئله به دقت فکر می کنم.", "61. من به ندرت احساس ترس و اضطراب می کنم.", "62. من به آدمی خون گرم و خوش رو معروف هستم.", "63. من زندگی تخیلی بسیار فعالی دارم.", "64. من عقیده دارم که اکثر مردم ، اگر به آنها اجازه داده شود، از آدم سوء استفاده خواهند کرد.", "65. من خود را درباره حوادث جاری مطلع نگه داشته و معمولاً تصمیمات عاقلانه ای اتخاذ می کنم.", "66. من به آدمی جوشی و عصبی معروف هستم.", "67. من معمولاً ترجیح می دهم کارها را به تنهایی انجام دهم.", "68. تماشای صحنه های ژیمناستیک یا ورزشی مرا خسته و کسل می کند.", "69. من حتی اگر بخواهم نمی توانم کسی را گول بزنم.", "70. من آدم بسیار منظم و با برنامه ای نیستم.", "71. من به ندرت افسرده یا غمگین میشوم.", "72. من غالباًدر گروه هایی که عضو بوده ام ، سمت رهبری را بر عهده داشته ام.", "73. احساس و عاطفه ای که اشیاء مختلف در من ایجاد می کنند برای من مهم است.", "74. بعضی افراد فکر میکنند من فاقد احساسات و آدم حسابگری هستم.", "75. من بدهی های خود را به موقع و به طور کامل می پردازم.", "76. بعضی وقت ها من طوری احساس خجالت کرده ام که دلم می خواست خود را از دیگران مخفی کنم.", "77. کار من ممکن است کند باشد ولی با ثبات ویک نواخت است.", "78. وقتی که روش صحیح انجام کاری را یافتم به همان روش می چسبم و ادامه می دهم.", "79. من در نشان دادن خشم و عصبانیت ، درنگ و تامل می کنم حتی اگر احساس کنم حق با من است.", "80. هر گاه برنامه ای را برای اصلاح پاره ای از رفتارهای خود شروع می کنم ، معمولاً بعد از چند روز آن را کنار می گذارم.", "81. مقاومت در برابر وسوسه ها و خواهش های نفسانی برای من مشکل نیست.", "82. من بعضی وقت ها کار هایی را انجام داده ام که هدف آنها فقط هیجان و لذت بردن است.", "83. من از حل مسئله های مشکل یا معما لذت می برم .", "84. من از بیشتر مردم بهتر هستم و این را می دانم.", "85. من آدم سازنده و مولدی هستم که همیشه مسئولیت های خود را به انجام می رساند.", "86. وقتی که تحت فشار واسترس زیادی هستم بعضی مواقع احساس می کنم که دارم از هم می پاشم.", "87. من آدم خوشحال وامیدواری نیستم.", "88. من معتقدم که برای اخذ تصمیم درباره موضوعات اخلاقی ، باید از رهبران مذهبی خود کسب تکلیف و تقلید کنیم.", "89. هر چه در مورد افراد فقیر و سالمند انجام دهیم ، باز هم کم است.", "90. گاه گاهی من اول عمل می کنم و بعد می اندیشم.", "91. من اغلب دچار تنش بوده و عصبی هستم.", "92. بیشتر مردم مرا فردی کم و بیش سرد و غیر اجتماعی می دانند.", "93. من دوست ندارم وقتم را با خیال بافی تلف کنم.", "94. فکر می کنم بیشتر مردمی که با آنها در تماس هستم افرادی در ستکار و قابل اطمینان هستند.", "95. من غالباً بدون آمادگی کافی در موقعیت های مختلف حاضر می شوم .", "96. بیشتر مردم مرا آدمی زود رنج و بد اخلاق نمی دانند.", "97. اگر برای مدت طولانی تنها باشم واقعاً احساس می کنم به افراد دیگر نیازمند هستم.", "98. نظم و ترتیب خاصی که در هنر و طبیعت می بینم برای من بسیار جالب و شوق انگیز است.", "99. کاملاً صادق و درستکار بودن برای تجارت و کاسبی خوب نیست.", "100. من دوست دارم هر چیزی را در جای مخصوص آن نگه دارم تا جای آن را به خوبی بدانم.", "101. من گاهی دچار احساس پشیمانی و گناهکاری شدیدی شده ام.", "102. من در جلسات جمعی اجازه می دهم دیگران بیشتر حرف ها را بزنند.", "103. به ندرت به احساسات آنی خود توجه می کنم.", "104. من غالباً سعی می کنم نسبت به افکار و احساسات دیگران آگاهی و احترام نشان دهم.", "105. من گاهی در بازی شطرنج یا ورزش تقلب می کنم.", "106. اگر مردم مرا دست بیندازند و مسخره کنند، من زیاد احساس ناراحتی و خجالت نمی کنم.", "107. من اغلب احساس می کنم که سر شار از نیرو و انرژی هستم.", "108. من اغلب غذاهای جدید و نا آشنا را امتحان می کنم.", "109. من اگر اشخاصی را دوست نداشته باشم ، آن را از آنها مخفی نمی کنم.", "110. من برای دستیابی به اهداف خود سخت تلاش می کنم.", "111. وقتی به غذا مو رد علاقه ام دسترسی پیدا می کنم غالباً بیش از حد می خورم.", "112. من معمولاً از تماشای فیلم های منزجر کننده یا وحشتناک خودداری می کنم.", "113. بعضی مواقع که مردم در مورد مسایل خیلی انتزاعی و نظری صحبت می کنند، من علاقه ام را از دست می دهم.", "114. من سعی می کنم آدم افتاده و فروتنی باشم.", "115. من به زحمت می توانم خود را وادار به کاری کنم که باید انجام دهم.", "116. من در مواقع اضطراری می توانم خونسردی خود را حفظ کنم.", "117. من گاهی بیش از اندازه احساس خوشبختی می کنم.", "118. من معتقدم که عقاید متفاوت افراد جوامع دیگر در مورد حق و ناحق از نظر خود آنها معتبر است.", "119. من در مورد آدم هایی که در خیابان ها گدایی می کنند، هیچ گونه احساس همدردی نمی کنم.", "120. من همیشه قبل از این که دست به عملی بزنم ، پیامدهای آن را مورد توجه قرار می دهم.", "121. من به ندرت درباره آینده احساس ترس ونگرانی می کنم.", "122. من واقعاً از صحبت کردن با دیگران لذت می برم.", "123. من از تمرکز حواس روی یک موضوع خیالی و بررسی امکانات مختلف ناشی از آن لذت می برم و به آن اجازه می دهم رشد کرده و شاخ و برگ پیدا کند.", "124. هر وقت کسی در مورد من کار خوبی انجام دهد، من احساس بدگمانی و سوءظن می کنم.", "125. من به خاطر درستی قضاوتم به خود می بالم.", "126. من اغلب نسبت به افرادی که با آنها سرو کار دارم احساس تنفر و بیزاری می کنم.", "127. من کارهایی را ترجیح می دهم که بتوانم به تنهایی و بدون تحمل مزاحمت دیگران انجام دهم.", "128. شعر تاثیر چندانی روی من ندارد.", "129. از اینکه آدم ریا کاری شناخته شوم، متنفرم.", "130. به نظرنمی رسد هرگز بتوانم کارهای خود را نظم و ترتیب دهم.", "131. هرگاه اشتباهی رخ دهد یا (عیب و ایرادی پیش آید) من خود را سرزنش می کنم.", "132. افراد دیگر اغلب در تصمیم گیری خود ازمن کسب تکلیف (یا به عنوان الگو) استفاده می کنند.", "133. هیجانات و احساسات گوناگونی به من دست می دهد.", "134. من به سخاوت و دست و دل بازی مشهور نیستم.", "135. همیشه وقتی قول انجام کاری را بدهم، مردم می توانند به انجام کار اطمینان کنند.", "136. من اغلب نسبت به دیگران احساس حقارت می کنم.", "137. من به اندازه دیگران چابک و سرزنده نیستم.", "138. ترجیح می دهم وقتم را در محیط های مانوس و آشنا بگذرانم.", "139. وقتی کسی به من توهین کند، من فقط سعی می کنم اورا ببخشم و فراموش کنم.", "140. من احساس نمی کنم که مجبورم با دیگران رقابت نموده و از آنها بهتر عمل کنم.", "141. من به ندرت در مقابل خواسته های آنی خود تسلیم می شوم.", "142. من ترجیح می دهم در جاهایی باشم که کانون فعالیت و عمل است.", "143. من از سر و کله زدن با مسایل یا معماهایی که ذهن آدم را به کوشش و چالش وادار می کند، لذت می برم.", "144. من در مورد خودم نظر بسیار مثبتی دارم.", "145. من وقتی کاری را شروع می کنم ، معمولاً همیشه آن را به اتمام می رسانم.", "146. تصمیم گرفتن و اتخاذ یک روش قطعی غالباً برای من مشکل است.", "147. من خود را آدم خیلی شنگول و سرزنده ای نمی دانم.", "148. من معتقدم که وفا داری به ایده آل ها و اصول مورد قبول خود، بیش از «آزادمنشی» وخالی از تعصب بودن اهمیت دارد.", "149. نیازهای انسانی افراد همیشه باید بر ملاحظات اقتصادی دولت اولویت داده شود.", "150. من غالباً کارها را بدون تامل قبلی و به خاطر یک انگیزه آنی انجام می دهم.", "151. من اغلب نگران این هستم که مبادا کارها ، طبق نقشه و به درستی پیش نرود.", "152. لبخند زدن به افراد غریبه وایجاد ارتباط با آنها برای من آسان است.", "153. من هر وقت احساس کنم ذهنم در جهت خیال پردازی می رود، معمولاً خود را به کاری مشغول می کنم و به جای خیال پردازی حواس خود را روی آن کار متمرکز می سازم.", "154. واکنش اولیه من به مردم آن است که به آنها اعتماد کنم .", "155. من ظاهراً در هیچ کاری موفق نمی شوم .", "156. من خیلی به ندرت عصبانی می شوم.", "157. ترجیح می دهم تعطیلات خود را در یک ساحل عمومی شلوغ بگذرانم تا در یک کلبه جنگلی دور افتاده .", "158. انواع خاصی از موسیقی بیش از اندازه برای من شور انگیز هستند.", "159. بعضی وقت ها من مردم را با چرب زبانی و تقلب به انجام کارهای مورد نظر خود وا می دارم.", "160. من معمولاً آدمی کم و بیش سخت گیر و پر توقع هستم.", "161. من نسبت به خودم نظر منفی دارم.", "162. من ترجیح می دهم دنبال کارهای خود را بگیرم تا این که رهبر دیگران باشم.", "163. من به ندرت متوجه خلق و عواطفی که محیط های مختلف به وجود می آورند، می شوم.", "164. بیشتر مردمی که می شناسم مرا دوست دارند.", "165. من دقیقاً از اصول اخلاقی پیروی می کنم.", "166. من در حضور روسای خود و دیگر افراد مهم و صاحب قدرت ، احساس آرامش و راحتی می کنم.", "167. من معمولاً در حال عجله به نظر می رسم.", "168. بعضی مواقع تنها برای این که کار تازه ای انجام داده باشم ، محل اثاثیه خانه را تغییر می دهم.", "169. اگر کسی با من شروع به دعوا و مرافعه کند، من هم آماده ام جواب او را با دعوا بدهم.", "170. من تلاش می کنم تمام چیز هایی را که می توانم، به دست آورم (کسب کنم).", "171. من گاهی آنقدر غذا می خورم که بالا می آورم.", "172. من عاشق ترس و هیجان هستم که معمولاً سوار شدن به چرخ فلک یا کارهای خطرناک دیگر ایجاد می کند.", "173. من علاقه ای به تامل و تفکر جدی درباره سرنوشت جهان یا انسان ندارم.", "174. من احساس می کنم که مزیتی بر افراد دیگر ندارم (صرف نظر از موقعیت و وضع افراد).", "175. وقتی که اجرای یک طرح یا نقشه با مشکل روبرو می شود من تمایل پیدا می کنم طرح دیگری را شروع کنم.", "176. من در یک موقعیت بحرانی به خوبی می توانم خود را کنترل و اداره کنم.", "177. من آدم خوش مشرب ، شاد و باروحیه ای هستم.", "178. من خود را آدمی با سعه صدر می دانم که می دانم راه ورسم زندگی و طرز فکر دیگران رابه خوبی قبول و تحمل نماید.", "179. من معتقدم که همه انسان ها، با ارزش و قابل احترامند.", "180. من به ندرت تصمیمی عجولانه می گیرم.", "181. من در مقایسه با بیشتر مردم از چیزهای کمتری می ترسم.", "182. من به دوستان خود وابستگی عاطفی زیادی دارم.", "183. بچه که بودم هرگز از بازی هایی که مستلزم تقلید نقش دیگران باشد لذت نمی بردم.", "184. من معمولاً در مورد افراد دیگر خوشبین وخوش باور هستم.", "185. من فرد بسیار شایسته و کارآیی هستم.", "186. بعضی وقت ها من نسبت به دیگران احساس خصومت و آزردگی کرده ام.", "187. معاشرت و گردهمایی های اجتماعی معمولاً برای من ناخوشایند وکسل کننده هستند.", "188. بعضی مواقع که شعری را می خوانم یا به یک اثر هنری نگاه می کنم ، موجی از احساس افسردگی یا هیجان مرا در بر می گیرد.", "189. من بعضی وقت ها با اعمال زور یا تملق وخوش آمد گویی مردم را به انجام کار های مورد نظر خود وادار می کنم.", "190. من در مورد تمیز کردن چیزها وسواس ندارم.", "191. بعضی وقت ها زندگی به نظرم تیره و ناامید کننده می آید.", "192. در مواقع صحبت با دیگران ،من غالباً بیشتر از دیگران حرف می زنم.", "193. هم حس شدن با دیگران، یعنی داشتن همان احساس که دیگران دارند برای من آسان است", "194. من خودم را آدم خیر و نیکوکاری می دانم.", "195. من سعی می کنم کارهای خود را با دقت انجام دهم تا انجام مجدد آنها لزوم پیدا نکند.", "196. اگر در مورد کسی حرف بدی زده یا کار غلطی انجام داده باشم ، به سختی می توانم بار دیگر به روی او نگاه کنم.", "197. همه زندگی و کارهای من باسرعت انجام می گیرد.", "198. در موقع استفاده از تعطیلات ، من ترجیح می دهم به جاهایی بروم که قبلاً آنها را امتحان کرده و به درستی شناخته ام.", "199. من آدم کله شق و سرسختی هستم.", "200. من سعی می کنم همه کارهای خود را به بهترین نحو انجام دهم.", "201. من بعضی مواقع کارهایی را بدون تامل انجام می دهم که بعداً پشیمان می شوم.", "202. من از رنگ های روشن و لباس های پرزرق و برق خوشم می آید.", "203. من کنجکاوی فکری بسیار زیادی دارم.", "204. من ترجیح می دهم از دیگران تمجید کنم تا این که خود مورد تمجید قرار گیرم.", "205. آنقدر خرده کاری برای انجام دادن وجود دارد که من گاهی همه آنها را ندیده می گیرم.", "206. در شرایطی که به نظر می رسد همه چیز به طور غلط پیش می رود ، من بازهم می توانم تصمیمات خوبی اتخاذ کنم.", "207. من به ندرت برای توصیف تجارب خود از کلماتی چون «فوق العاده» یا «جنجالی» استفاده می کنم.", "208. من فکر می کنم اگر کسی در سن25سالگی هنوز نداند به چه چیزهایی اعتقاد دارد، باید در سلامت عقل او شک کرد.", "209. من نسبت به افرادی که کمتر از من خوشبخت هستند احساس همدردی می کنم .", "210. من قبل از رفتن به یک مسافرت به دقت برنامه ریزی می کنم.", "211. بعضی مواقع افکار ترسناکی به ذهن من می آید.", "212. من نسبت به همه همکاران خود نوعی علاقه و مسئولیت شخصی احساس می کنم.", "213. من نمی توانم اجازه دهم افکارم در هرجهتی که می خواهند سیر کند.", "214. من به طبیعت و ذات انسان بسیار اعتماد دارم.", "215. من در کار خود، فرد موثر و کار آمدی هستم.", "216. حتی آزردگی ها و ناراحتی های خیلی کوچک می توانند در من احساس ناکامی و محرومیت کنند.", "217. من از مهمانی های بزرگ و پر جمعیت لذت می برم.", "218. من از خواندن اشعاری که روی احساسات و تخیلات تاکید می کند بیشتر لذت می برم تا اشعاری که داستان خاصی را بیان کند.", "219. من از زیرکی خود در کنترل و اداره مردم به خود می بالم.", "220. من وقت زیادی را برای پیدا کردن چیزهایی که در جای عوضی گذاشته ام می گذارنم.", "221. بیشتر وقت ها که کارها طبق نقشه پیش نمی رود یا اشتباه از آب در می آید، احساس دلسردی می کنم و می خواهم آنها را ناتمام رها کنم.", "222. قبول مسئولیت اداره یا رهبری یک موقعیت برای من آسان نیست.", "223. اشیاء غیر عادی از قبیل بعضی عطرها یا اسامی مکان های دور، می توانند احساسات و عواطف شدیدی در من ایجاد نمایند.", "224. من اگر بتوانم به دیگران کمک کنم، به آسانی و بدون درخواست آنها، آن کار را می کنم.", "225. من واقعا باید مریض باشم تا یک روز سرکار نروم.", "226. وقتی افراد آشنای من کار احمقانه ای انجام می دهند، به جای آنها احساس خجالت می کنم.", "227. من شخص بسیار فعالی هستم.", "228. من وقتی به جایی می روم از همان مسیر همیشگی استفاده می کنم.", "229. من اغلب با اعضای خانواده و همکاران بگو مگو دارم.", "230. من از جمله افراد «معتادِ کار» هستم که نمی تواند هرگز بی کار بنشیند.", "231. من همیشه می توانم احساساتم را کنترل کنم.", "232. در حوادث ورزشی، من دوست دارم جزیی از جمعیت باشم و مثل بقیه رفتار کنم.", "233. من علایق فکری وسیع و متنوعی دارم.", "234. من آدم مهم و برتری هستم.", "235. من آدم بسیار با انضباطی هستم و می توانم خود را خوب کنترل کنم.", "236. من از لحاظ عاطفی آدم کاملا با ثبات و متعادلی هستم.", "237. من زود خنده ام می گیرد.", "238. به عقیده من فلسفه جدید «آزادی فردی» فلسفه قابل قبولی نیست.", "239. من ترجیح می دهم دیگران مرا فرد دل رحم و خطا بخش بشناسند تا صرفا طرفدار اجرای عدالت.", "240. من قبل از پاسخ دادن به هر سؤال، به دقت درباره آن فکر می کنم.", "241.من سعی کرده‌ام تمامی سوالات را صادقانه و به دقت پاسخ دهم.", "242.من به تمام سوالات پرسشنامه پاسخ داده‌ام.", "243.من تمام پاسخ‌های خود را در جای مناسب علامت زده‌ام."];
+    const OPTIONS = [
+      { val: 1, label: 'بسیار موافقم' },
+      { val: 2, label: 'موافقم' },
+      { val: 3, label: 'تا حدی موافقم' },
+      { val: 4, label: 'مخالفم' },
+      { val: 5, label: 'بسیار مخالفم' }
+    ];
+    const PER_PAGE = 15;
+
+    let state = {
+      submissionId: generateId(),
+      fullName: '',
+      education: '',
+      age: '',
+      answers: {},
+      currentPage: 0,
+      started: false,
+      submitted: false
+    };
+
+    function generateId() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+      const c = chars[Math.floor(Math.random() * chars.length)] + chars[Math.floor(Math.random() * chars.length)];
+      return 'NEO-' + c + num;
+    }
+
+    function saveState() {
+      state.fullName = document.getElementById('fullName').value.trim();
+      state.education = document.getElementById('education').value;
+      state.age = document.getElementById('age').value.trim();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && saved.submissionId) {
+          state = saved;
+          document.getElementById('fullName').value = state.fullName || '';
+          document.getElementById('education').value = state.education || '';
+          document.getElementById('age').value = state.age || '';
+
+          if (state.submitted) {
+            showThankYou();
+          } else if (state.started) {
+            document.getElementById('introScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            if (Object.keys(state.answers || {}).length > 0) {
+              document.getElementById('restoreBanner').classList.remove('hidden');
+            }
+            renderPage();
+          }
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeunload', function (e) {
+      if (state.started && !state.submitted) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    window.onload = loadState;
+
+    function startQuiz() {
+      saveState();
+      if (!state.fullName || !state.education || !state.age) {
+        document.getElementById('introError').classList.remove('hidden');
+        return;
+      }
+      state.started = true;
+      saveState();
+      document.getElementById('introError').classList.add('hidden');
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      renderPage();
+    }
+
+    function renderPage() {
+      const totalPages = Math.ceil(QUESTIONS.length / PER_PAGE);
+      const start = state.currentPage * PER_PAGE;
+      const end = Math.min(start + PER_PAGE, QUESTIONS.length);
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      for (let i = start; i < end; i++) {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = 'qcard_' + i;
+
+        let optsHtml = '';
+        OPTIONS.forEach(opt => {
+          const sel = state.answers[i] === opt.val ? 'selected' : '';
+          optsHtml += `<div class="opt-btn ${sel}" onclick="selectOpt(${i}, ${opt.val}, this)">${opt.label}</div>`;
+        });
+
+        card.innerHTML = `<div class="q-text">${QUESTIONS[i]}</div><div class="options">${optsHtml}</div>`;
+        container.appendChild(card);
+      }
+
+      document.getElementById('pageLabel').innerText = `صفحه ${state.currentPage + 1} از ${totalPages}`;
+      document.getElementById('prevBtn').disabled = state.currentPage === 0;
+      document.getElementById('nextBtn').innerText = (state.currentPage === totalPages - 1) ? 'ثبت نهایی و ارسال' : 'صفحه بعد';
+      document.getElementById('pageError').classList.add('hidden');
+      document.getElementById('backupBox').classList.add('hidden');
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectOpt(qIndex, val, el) {
+      state.answers[qIndex] = val;
+      saveState();
+      const parent = el.parentElement;
+      parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('qcard_' + qIndex).classList.remove('unanswered');
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById('progressLabel').innerText = `${answeredCount} از ${QUESTIONS.length} سوال (${pct}%)`;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function prevPage() {
+      if (state.currentPage > 0) {
+        state.currentPage--;
+        saveState();
+        renderPage();
+      }
+    }
+
+    function nextPage() {
+      const start = state.currentPage * PER_PAGE;
+      const end = Math.min(start + PER_PAGE, QUESTIONS.length);
+      let firstMissing = -1;
+
+      for (let i = start; i < end; i++) {
+        if (!state.answers[i]) {
+          document.getElementById('qcard_' + i).classList.add('unanswered');
+          if (firstMissing === -1) firstMissing = i;
+        }
+      }
+
+      if (firstMissing !== -1) {
+        document.getElementById('pageError').classList.remove('hidden');
+        document.getElementById('qcard_' + firstMissing).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const totalPages = Math.ceil(QUESTIONS.length / PER_PAGE);
+      if (state.currentPage < totalPages - 1) {
+        state.currentPage++;
+        saveState();
+        renderPage();
+      } else {
+        submitAll();
+      }
+    }
+
+    function buildPayload() {
+      const orderedAnswers = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        orderedAnswers.push(state.answers[i] || 0);
+      }
+      return {
+        submissionId: state.submissionId,
+        fullName: state.fullName,
+        education: state.education,
+        age: state.age,
+        answers: orderedAnswers
+      };
+    }
+
+    async function sendWithTimeout(payload, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.status === 'success') return data;
+        throw new Error('Invalid server response');
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
+    async function submitAll() {
+      const nextBtn = document.getElementById('nextBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      const statusEl = document.getElementById('submitStatus');
+      const backupBox = document.getElementById('backupBox');
+
+      nextBtn.disabled = true;
+      prevBtn.disabled = true;
+      backupBox.classList.add('hidden');
+      statusEl.classList.remove('hidden');
+
+      const payload = buildPayload();
+      const maxAttempts = 3;
+
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        statusEl.innerText = attempt === 1
+          ? 'در حال ارسال و تایید ثبت در سرور...'
+          : `سرور شلوغ است؛ تلاش مجدد (${attempt} از ${maxAttempts})...`;
+        try {
+          const result = await sendWithTimeout(payload, 22000);
+          state.submitted = true;
+          state.submissionId = result.code || state.submissionId;
+          saveState();
+          statusEl.classList.add('hidden');
+          showThankYou();
+          return;
+        } catch (e) {
+          if (attempt < maxAttempts) {
+            await new Promise(r => setTimeout(r, attempt * 2000));
+          }
+        }
+      }
+
+      // اگر هر ۳ تلاش ناموفق بود
+      nextBtn.disabled = false;
+      prevBtn.disabled = false;
+      statusEl.classList.add('hidden');
+      backupBox.classList.remove('hidden');
+      backupBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function showThankYou() {
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('thankYouScreen').classList.remove('hidden');
+      document.getElementById('trackingCodeDisplay').innerText = state.submissionId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function downloadBackup() {
+      const payload = buildPayload();
+      const blob = new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NEO_${state.fullName || 'backup'}_${state.submissionId}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyBackup() {
+      const text = JSON.stringify(buildPayload());
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('کد پشتیبان کپی شد. لطفاً آن را در واتساپ یا تلگرام برای مجری آزمون ارسال کنید.');
+        });
+      } else {
+        prompt('متن زیر را کپی کرده و برای مجری آزمون ارسال کنید:', text);
+      }
+    }
+
+    function resetForNewUser() {
+      if (confirm('آیا مطمئن هستید می‌خواهید آزمون جدیدی برای فرد دیگر شروع کنید؟')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+  </script>
+</body>
+</html>
